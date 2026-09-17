@@ -9,5 +9,12 @@ public record Transaction(
         TransactionCustomer origin,
         TransactionCustomer recipient,
         boolean isFraud,
-        boolean isFlaggedFraud) {
+        boolean isFlaggedFraud)
+
+{
+    public Transaction {
+        if(step <= 0)  throw new IllegalArgumentException("Valor do Step deve ser positivo " + step);
+        if(amount.signum() < 0) throw new IllegalArgumentException("Valor do Amount deve ser positivo ou zero " + amount);
+
+    }
 }
